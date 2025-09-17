@@ -44,6 +44,8 @@ def songs(request):
             "http://songs-sn-labs-danielmanass.labs-prod-openshift-san-a45631dc5778dc6371c67d206ba9ae5c-0000.us-east.containers.appdomain.cloud/song"
         ).json()
     )
+
+
     return render(request, "songs.html", {"songs": songs['songs']})
 
 
@@ -56,18 +58,18 @@ def photos(request):
 
 def login_view(request):
     if request.method == 'POST':
-    username = request.POST.get('username')
-    password = request.POST.get('password')
+        username = request.POST.get('username')
+        password = request.POST.get('password')
 
-    user = authenticate(username=username, password=password)
-    if user is not None:
-        login(request, user)
-        return HttpResponseRedirect(reverse('index'))
-    else:
-        return render(request, 'login.html', {
-            'form': LoginForm(),
-            'error': 'Invalid username or password'
-        })
+        user = authenticate(username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return HttpResponseRedirect(reverse('index'))
+        else:
+            return render(request, 'login.html', {
+                'form': LoginForm(),
+                'error': 'Invalid username or password'
+            })
 
     return render(request, 'login.html', {'form': LoginForm()})
 
