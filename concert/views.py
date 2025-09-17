@@ -68,19 +68,20 @@ def photos(request):
 
 def login_view(request):
     if request.method == 'POST':
-        username = request.POST.get('username')
-        password = request.POST.get('password')
+    username = request.POST.get('username')
+    password = request.POST.get('password')
 
-        try:
-            user = authenticate(username=username, password=password)
-            if user is not None:
-                login(request, user)
-                return HttpResponseRedirect(reverse('index'))
-            raise Exception("Invalid username or password")
-        except User.DoesNotExist:
-            return render(request, 'login.html', {'form': LoginForm()})
+    user = authenticate(username=username, password=password)
+    if user is not None:
+        login(request, user)
+        return HttpResponseRedirect(reverse('index'))
+    else:
+        return render(request, 'login.html', {
+            'form': LoginForm(),
+            'error': 'Invalid username or password'
+        })
 
-    return render(request, 'login.html', {'form':LoginForm()})
+    return render(request, 'login.html', {'form': LoginForm()})
 
 def logout_view(request):
     logout(request)
